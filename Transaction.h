@@ -3,27 +3,26 @@
 
 #include <string>
 #include <vector>
-using namespace std;
-
-class Book;
-class Member;
+#include <iostream>
+#include "Book.h"
+#include "Member.h"
 
 class Transaction {
 private:
-    string transactionId;
-    string issueDate;
-    string returnDate;
-    Member* member; 
-    vector<Book*> books;
+    std::string transactionId;
+    std::string issueDate;
+    std::string returnDate;
+    Member* member;              // composition: 1 member owns many transactions
+    std::vector<Book*> books;    // must be 1..* (at least one book per transaction)
 
 public:
-    Transaction(string id, string issue, string ret, Member* m);
+    Transaction(std::string id, std::string issue, std::string ret, Member* m, Book* firstBook);
 
-    void issueBook(Book* book);
-    void returnBook(Book* book);
+    void addBook(Book* b);
+    void returnBook(Book* b);
 
-    Member* getMember() const;
-    const vector<Book*>& getBooks() const;
+    std::string getTransactionId() const;
+    const std::vector<Book*>& getBooks() const;
 };
 
 #endif

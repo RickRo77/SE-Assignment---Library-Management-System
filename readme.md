@@ -50,24 +50,6 @@ g++ -std=c++17 -Wall -o library \
 ./library
 ```
 
-## Example Run
-
-```
-Book added to library: Central Library
-Book added to library: Central Library
-Member added to library.
-Member added to library.
-Librarian added to library.
-Book added to shelf S001
-Book added to shelf S001
-Borrowing book: 1984
-Alice borrowed a book.
-Transaction T001: Issued book.
-Returning book: 1984
-Alice returned a book.
-Transaction T001: Returned book.
-```
-
 ## Requirements
 
 * C++17 or newer
@@ -85,7 +67,16 @@ This implementation follows object-oriented design principles:
 
 The system allows you to:
 
-1. Add books to the library
-2. Register members
-3. Assign librarians
-4. Create borrowing/returning transactions
+- **Add books** to the library and organize them on shelves (Library–Book, Book–Shelf).
+- **Register members** who can borrow and return books.
+- **Assign librarians** to the library (Library–Librarian).
+- **Create borrowing and returning transactions** that associate members with one or more books (Member–Transaction, Book–Transaction).
+- **Issue and return books** both at the transaction level and directly via the library.
+- **Manage relationships** such as:
+  - A shelf holding multiple books (aggregation).
+  - A library aggregating books, members, and librarians.
+  - A transaction composed of at least one book and tied to exactly one member.
+- **View summaries** of:
+  - Books currently on shelves.
+  - Members and their borrowed book counts.
+  - Transactions and their associated books.

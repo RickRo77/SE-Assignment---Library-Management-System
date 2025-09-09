@@ -16,7 +16,7 @@ void Member::assistMember(Member* member) {
 
 void Member::borrowBook(Book* book) {
     borrowedBooks.push_back(book);
-    book->borrowBook();
+    book->borrow();
     cout << name << " borrowed a book." << endl;
 }
 
@@ -24,7 +24,7 @@ void Member::returnBook(Book* book) {
     auto it = find(borrowedBooks.begin(), borrowedBooks.end(), book);
     if (it != borrowedBooks.end()) {
         borrowedBooks.erase(it);
-        book->returnBook();
+        book->giveBack();
         cout << name << " returned a book." << endl;
     }
 }

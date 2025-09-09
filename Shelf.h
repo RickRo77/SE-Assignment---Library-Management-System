@@ -3,20 +3,23 @@
 
 #include <string>
 #include <vector>
-using namespace std;
-
-class Book;
+#include "Book.h"
 
 class Shelf {
 private:
-    string shelfId;
-    string categoryName;
-    vector<Book*> books;
+    std::string shelfId;
+    std::string category;
+    std::vector<Book*> books; // aggregate relationship
 
 public:
-    Shelf(string id, string category);
-    void add_Book(Book* book);
-    void remove_Book(Book* book);
+    Shelf(std::string id, std::string cat);
+
+    void add_Book(Book* b);
+    void remove_Book(Book* b);
+    const std::vector<Book*>& getBooks() const;
+
+    std::string getShelfId() const;
+    std::string getCategory() const;
 };
 
 #endif

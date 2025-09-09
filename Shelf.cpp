@@ -1,21 +1,28 @@
 #include "Shelf.h"
-#include "Book.h"
 #include <iostream>
-#include <algorithm>
 using namespace std;
 
-Shelf::Shelf(string id, string category) 
-    : shelfId(id), categoryName(category) {}
+Shelf::Shelf(string id, string cat) : shelfId(id), category(cat) {}
 
-void Shelf::add_Book(Book* book) {
-    books.push_back(book);
-    cout << "Book added to shelf " << shelfId << endl;
+void Shelf::add_Book(Book* b) {
+    books.push_back(b);
+    cout << "[Shelf] Book \"" << b->getTitle() << "\" added to shelf " << shelfId << "\n";
 }
 
-void Shelf::remove_Book(Book* book) {
-    auto it = find(books.begin(), books.end(), book);
-    if (it != books.end()) {
-        books.erase(it);
-        cout << "Book removed from shelf " << shelfId << endl;
+void Shelf::remove_Book(Book* b) {
+    for (auto it = books.begin(); it != books.end(); ++it) {
+        if (*it == b) {
+            cout << "[Shelf] Book \"" << b->getTitle() << "\" removed from shelf " << shelfId << "\n";
+            books.erase(it);
+            return;
+        }
     }
+    cout << "[Shelf] Book not found on shelf " << shelfId << "\n";
 }
+
+const vector<Book*>& Shelf::getBooks() const {
+    return books;
+}
+
+string Shelf::getShelfId() const { return shelfId; }
+string Shelf::getCategory() const { return category; }

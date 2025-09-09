@@ -2,19 +2,30 @@
 #define BOOK_H
 
 #include <string>
-using namespace std;
+#include <iostream>
 
 class Book {
 private:
-    string title;
-    string author;
-    string isbn;
-    string status;
+    std::string title;
+    std::string author;
+    std::string isbn;
+    std::string status; // Available / Borrowed
 
 public:
-    Book(string t, string a, string i, string s);
-    void borrowBook();
-    void returnBook();
+    Book(std::string t, std::string a, std::string i, std::string s);
+
+    // getters
+    std::string getTitle() const;
+    std::string getAuthor() const;
+    std::string getIsbn() const;
+    std::string getStatus() const;
+
+    // setters
+    void setStatus(const std::string& s);
+
+    // operations
+    void borrow();
+    void giveBack();
 };
 
 #endif
